@@ -1,0 +1,22 @@
+---
+# nucleation2 setup from Liu et al. (2020)
+CSD:
+    mu: 143.5 um
+    sigma: 37 um
+    L0: 0.02 um
+    L1: 1 um
+    L2: 300 um
+    N: 2393
+conditions:
+    m_seed: 1.6 g
+    volume: 350 mL
+    C0: 40 kg/m^3
+    T0: 35 degC
+    T1: 10 degC
+    beta0: -0.35 K/min
+    t_max: 90 min
+other:
+    dt: 4 s
+    output: reference
+    T_curve: constant/T-curve.dat
+...

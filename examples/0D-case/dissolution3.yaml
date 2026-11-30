@@ -1,4 +1,5 @@
 ---
+# dissolution3 setup from Liu et al. (2020)
 CSD:
     mu: 100 um
     sigma: 13.5 um
@@ -7,13 +8,11 @@ CSD:
     L2: 200 um
     N: 1593
 conditions:
-    m_seed: 1.28 g
+    m_seed: 9.2 g
     volume: 350 mL
-    C0: 40 kg/m^3
-    T0: 35 degC
-    T1: 10 degC
-    beta0: -0.2 K/min
-    t_max: 150 min
+    C0: 0 kg/m^3
+    T0: 25 degC
+    t_max: 30 min
 other:
     dt: 4 s
     output: reference

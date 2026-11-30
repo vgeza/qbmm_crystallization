@@ -1,0 +1,20 @@
+---
+# dissolution1 setup from Liu et al. (2020)
+CSD:
+    mu: 100 um
+    sigma: 13.5 um
+    L0: 0.02 um
+    L1: 1 um
+    L2: 200 um
+    N: 1593
+conditions:
+    m_seed: 6.4 g
+    volume: 350 mL
+    C0: 0 kg/m^3
+    T0: 15 degC
+    t_max: 30 min
+other:
+    dt: 4 s
+    output: reference
+    T_curve: constant/T-curve.dat
+...

@@ -37,7 +37,7 @@ writeFormat     binary;     // Use binary to avoid corruption of moments
 
 writeCompression off;
 
-writePrecision  8;
+writePrecision  10;
 
 timeFormat      general;
 

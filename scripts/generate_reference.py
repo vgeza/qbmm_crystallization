@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.1"
+VERSION = "2.2"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -23,6 +23,14 @@ parser = argparse.ArgumentParser(
 )
 parser.add_argument(
     "-v", "--version", action="version", version=f"%(prog)s {VERSION}"
+)
+
+parser.add_argument(
+    "-q",
+    "--quiet",
+    default=False,
+    action="store_true",
+    help="Suppress output messages",
 )
 
 parser.add_argument(
@@ -39,7 +47,8 @@ except:
     parameters = {}
 if not parameters:
     parameters = {}
-print(f"\n{parameters=}")
+if not args.quiet:
+    print(f"\n{parameters=}")
 parameters_CSD = parameters.get("CSD", {})
 parameters_conditions = parameters.get("conditions", {})
 parameters_other = parameters.get("other", {})
@@ -132,6 +141,10 @@ def calculate_dG_dL(T, L, C):
 
 
 def get_C_sat_curve(line_OF: str):
+    if not line_OF:
+        if not args.quiet:
+            print("Saturation curve not found, returning 0")
+        return Polynomial([0])
     # assumes specific input form
     assert "polynomial" in line_OF
     i1 = line_OF.find("((")
@@ -179,9 +192,13 @@ def read_param(name, default_value=0, as_string=False):
 
 
 def write_T_curve(t, T, fname):
-    with open(fname, "w") as f:
-        for ti, Ti in zip(t, T):
-            f.write(f"{ti:g} {Ti:g}\n")
+    try:
+        with open(fname, "w") as f:
+            for ti, Ti in zip(t, T):
+                f.write(f"{ti:g} {Ti:g}\n")
+    except Exception as err:
+        if not args.quiet:
+            print(err)
 
 
 def write_moment(order, value):
@@ -190,15 +207,19 @@ def write_moment(order, value):
 
 
 def write_value(filename, value, keyword="internalField"):
-    lines = open(filename).readlines()
+    try:
+        lines = open(filename).readlines()
 
-    with open(filename, "w") as f_out:
-        for line in lines:
-            if line.startswith(keyword):
-                # only change the last bit of the line
-                i = line.rfind(" ")
-                line = line[:i] + f" {value};\n"
-            f_out.write(line)
+        with open(filename, "w") as f_out:
+            for line in lines:
+                if line.startswith(keyword):
+                    # only change the last bit of the line
+                    i = line.rfind(" ")
+                    line = line[:i] + f" {value};\n"
+                f_out.write(line)
+    except Exception as err:
+        if not args.quiet:
+            print(err)
 
 
 dirname = parameters_other.get("output", "reference")
@@ -212,7 +233,8 @@ fname = parameters_other.get("T_curve", "constant/T-curve.dat")
 write_T_curve(t, T, fname)
 
 solubility = get_C_sat_curve(read_param("solubility", "", True))
-print(f"{solubility=}")
+if not args.quiet:
+    print(f"{solubility=}")
 
 kG = read_param("kG", 1e-8)
 g = read_param("g", 0)
@@ -253,7 +275,8 @@ sigma = Q_(parameters_CSD.get("sigma", "13.5 um")).to("m").magnitude
 sigma_log = np.sqrt(np.log(1 + (sigma / mu) ** 2))
 mu_log = 2 * np.log(mu) - 0.5 * np.log(sigma**2 + mu**2)
 fun = lognorm(s=sigma_log, scale=np.exp(mu_log))
-print(f"{fun.mean()=:e} {fun.std()=:e}")
+if not args.quiet:
+    print(f"{fun.mean()=:e} {fun.std()=:e}")
 
 L0 = Q_(parameters_CSD.get("L0", "0.02 um")).to("m").magnitude
 L1 = Q_(parameters_CSD.get("L1", "1 um")).to("m").magnitude
@@ -263,7 +286,8 @@ L = np.linspace(L1, L2, N)
 f = fun.pdf(L)
 
 for pp in [10, 50, 90]:
-    print(f"D{pp}={1e6*fun.ppf(pp/100):g} um")
+    if not args.quiet:
+        print(f"D{pp}={1e6*fun.ppf(pp/100):g} um")
 
 # recalculate seed loading for unit volume and scale the CSD
 m_seed = Q_(parameters_conditions.get("m_seed", "1.28 g")).to("kg")
@@ -271,7 +295,8 @@ volume = Q_(parameters_conditions.get("volume", "350 mL")).to("m^3")
 m_seed_scaled = m_seed / volume * Q_("1 m^3")
 m3 = calculate_moment(L, f, 3)  # fun.moment(3)
 scale = m_seed_scaled.magnitude / (kv * rho * m3)
-print(f"{scale=:e}")
+if not args.quiet:
+    print(f"{scale=:e}")
 f *= scale
 
 with open(join(dirname, "moments.dat"), "w") as file_out:
@@ -315,7 +340,8 @@ with open(join(dirname, "moments.dat"), "w") as file_out:
                 f[0] = B / G0
         if int(t) % 300 == 0:
             fname = f"CSD-t{t:g}.dat"
-            print(f"Writing {fname}")
+            if not args.quiet:
+                print(f"Writing {fname}")
             np.savetxt(join(dirname, fname), np.column_stack((L, f)))
         m3 = calculate_moment(L, f, 3)
         C -= kv * rho * (m3 - m3old)

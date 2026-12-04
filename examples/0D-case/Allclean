@@ -6,7 +6,11 @@ cd ${0%/*} || exit 1    # Run from this directory
 
 cleanCase
 
-rm -f reference/moments.dat
-rm -f reference/CSD-*.dat
+cases=${*:-reference growth1 growth2 growth3 growth4 nucleation1 nucleation2 nucleation3 nucleation4 dissolution1 dissolution2 dissolution3 dissolution4 validation1 validation2 validation3 validation4}
+
+for c in $cases; do
+    rm -f "$c"/moments.dat
+    rm -f "$c"/CSD-*.dat
+done
 
 # ----------------------------------------------------------------- end-of-file

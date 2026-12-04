@@ -2,6 +2,7 @@
 
 import numpy as np
 from os.path import join
+import sys
 import matplotlib.pyplot as plt
 
 
@@ -25,8 +26,8 @@ def load_data():
     return data
 
 
-def load_data_ref():
-    data = np.genfromtxt("../reference/moments.dat", names=True)
+def load_data_ref(dirname: str):
+    data = np.genfromtxt(join("..", dirname, "moments.dat"), names=True)
     return data
 
 
@@ -39,17 +40,17 @@ def read_value(filename, keyword="internalField"):
     return None
 
 
-def plot_main():
+def plot_main(dirname: str):
     data = load_data()
-    data_ref = load_data_ref()
+    data_ref = load_data_ref(dirname)
 
-    plot_results(data, data_ref)
+    plot_results(data, data_ref, dirname)
 
     times = range(0, 9000 + 1, 900)
-    plot_CSD(data, times)
+    plot_CSD(data, times, dirname)
 
 
-def plot_results(data, data_ref):
+def plot_results(data, data_ref, dirname: str):
     t = data["t"]
     t_ref = data_ref["t"]
 
@@ -64,18 +65,22 @@ def plot_results(data, data_ref):
     axs[0, 1].plot(t, data["Csat"], label="Saturation")
     axs[0, 1].set_ylabel("Concentration, kg/m$^3$")
 
+    # axs[0, 2].set_yscale("log")
     axs[0, 2].plot(t, data["m0"], label="OpenFOAM")
     axs[0, 2].plot(t_ref, data_ref["M0"], "--", label="Reference")
     axs[0, 2].set_ylabel("Moment $M_0$, m$^{-3}$")
 
+    # axs[1, 0].set_yscale("log")
     axs[1, 0].plot(t, data["m1"], label="OpenFOAM")
     axs[1, 0].plot(t_ref, data_ref["M1"], "--", label="Reference")
     axs[1, 0].set_ylabel("Moment $M_1$, m$^{-2}$")
 
+    # axs[1, 1].set_yscale("log")
     axs[1, 1].plot(t, data["m2"], label="OpenFOAM")
     axs[1, 1].plot(t_ref, data_ref["M2"], "--", label="Reference")
     axs[1, 1].set_ylabel("Moment $M_2$, m$^{-1}$")
 
+    # axs[1, 2].set_yscale("log")
     axs[1, 2].plot(t, data["m3"], label="OpenFOAM")
     axs[1, 2].plot(t_ref, data_ref["M3"], "--", label="Reference")
     axs[1, 2].set_ylabel("Moment $M_3$, -")
@@ -85,10 +90,10 @@ def plot_results(data, data_ref):
         ax.grid(True)
         ax.legend()
 
-    plt.savefig("postProcessing-all.pdf", bbox_inches="tight")
+    plt.savefig(f"{dirname}-time.pdf", bbox_inches="tight")
 
 
-def plot_CSD(data, times):
+def plot_CSD(data, times, dirname: str):
     t = data["t"]
     m0 = data["m0"]
 
@@ -120,7 +125,7 @@ def plot_CSD(data, times):
         )
         plt.plot(x * 1e6, y / 1e6 * scale, label=f"OpenFOAM, t = {ti} s")
 
-        fname = join("..", "reference", f"CSD-t{ti}.dat")
+        fname = join("..", dirname, f"CSD-t{ti}.dat")
         x, y = np.genfromtxt(fname, unpack=True)
         plt.plot(
             x * 1e6,
@@ -134,8 +139,11 @@ def plot_CSD(data, times):
     ax.set_ylabel("Number density, m$^{-3}$ μm$^{-1}$")
     plt.legend()
     plt.grid(True)
-    plt.savefig("postProcessing-CSD.pdf", bbox_inches="tight")
+    plt.savefig(f"{dirname}-CSD.pdf", bbox_inches="tight")
 
 
 if __name__ == "__main__":
-    plot_main()
+    dirname = (
+        "reference" if len(sys.argv) == 1 else sys.argv[1][: -len(".yaml")]
+    )
+    plot_main(dirname)

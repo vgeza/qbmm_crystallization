@@ -19,6 +19,5 @@ conditions:
     t_max: 180 min
 other:
     dt: 4 s
-    output: reference
     T_curve: constant/T-curve.dat
 ...

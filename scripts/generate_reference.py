@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.2"
+VERSION = "2.3"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -40,10 +40,12 @@ parser.add_argument(
 args = parser.parse_args()
 
 try:
+    assert args.source.endswith(".yaml"), f"Incorrect input file {args.source}"
     with open(args.source) as f:
         print(f"Reading {args.source}")
         parameters = yaml.safe_load(f)
-except:
+except Exception as err:
+    print(err)
     parameters = {}
 if not parameters:
     parameters = {}
@@ -222,7 +224,7 @@ def write_value(filename, value, keyword="internalField"):
             print(err)
 
 
-dirname = parameters_other.get("output", "reference")
+dirname = parameters_other.get("output", args.source[: -len(".yaml")])
 makedirs(dirname, exist_ok=True)
 
 t, T = get_T_curve_data(parameters)

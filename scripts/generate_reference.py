@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.3"
+VERSION = "2.4"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -281,9 +281,9 @@ if not args.quiet:
     print(f"{fun.mean()=:e} {fun.std()=:e}")
 
 L0 = Q_(parameters_CSD.get("L0", "0.02 um")).to("m").magnitude
-L1 = Q_(parameters_CSD.get("L1", "1 um")).to("m").magnitude
+L1 = Q_(parameters_CSD.get("L1", "0 um")).to("m").magnitude
 L2 = Q_(parameters_CSD.get("L2", "200 um")).to("m").magnitude
-N = int(parameters_CSD.get("N", 199 * 2**3 + 1))
+N = int(parameters_CSD.get("N", 200 * 2**3 + 1))
 L = np.linspace(L1, L2, N)
 f = fun.pdf(L)
 

@@ -4,9 +4,9 @@ CSD:
     mu: 100 um
     sigma: 13.5 um
     L0: 0.02 um
-    L1: 1 um
+    L1: 0 um
     L2: 200 um
-    N: 1593
+    N: 1601
 conditions:
     m_seed: 1.28 g
     volume: 350 mL

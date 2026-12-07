@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.5"
+VERSION = "2.6"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -98,15 +98,15 @@ def calculate_G(T, L, C):
         return (
             kD
             * np.exp(-Ed / (R * T))
-            * np.pow(1.0 + alphaD * L, Ld)
-            * np.pow(-dC, d)
+            * np.power(1.0 + alphaD * L, Ld)
+            * np.power(-dC, d)
         )
 
     return (
         kG
         * np.exp(-Eg / (R * T))
-        * np.pow(1.0 + alphaG * L, Lg)
-        * np.pow(dC, g)
+        * np.power(1.0 + alphaG * L, Lg)
+        * np.power(dC, g)
     )
 
 
@@ -114,7 +114,7 @@ def calculate_B(T, L, C, m3):
     C_sat = calculate_C_sat(T)
     dC = np.maximum(C - C_sat, 0)
     M = kv * rho * m3
-    return kS * np.pow(dC, s) * np.exp(-Es / (R * T)) * np.pow(M, Ms)
+    return kS * np.power(dC, s) * np.exp(-Es / (R * T)) * np.power(M, Ms)
 
 
 def calculate_dG_dL(T, L, C):
@@ -127,9 +127,9 @@ def calculate_dG_dL(T, L, C):
         return (
             kD
             * np.exp(-Ed / (R * T))
-            * np.pow(1.0 + alphaD * L, Ld - 1)
+            * np.power(1.0 + alphaD * L, Ld - 1)
             * alphaD
-            * np.pow(-dC, d)
+            * np.power(-dC, d)
         )
 
     if Lg <= 0:
@@ -137,9 +137,9 @@ def calculate_dG_dL(T, L, C):
     return (
         kG
         * np.exp(-Eg / (R * T))
-        * np.pow(1.0 + alphaG * L, Lg - 1)
+        * np.power(1.0 + alphaG * L, Lg - 1)
         * alphaG
-        * np.pow(dC, g)
+        * np.power(dC, g)
     )
 
 

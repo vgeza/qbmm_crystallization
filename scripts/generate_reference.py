@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.4"
+VERSION = "2.5"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -42,7 +42,8 @@ args = parser.parse_args()
 try:
     assert args.source.endswith(".yaml"), f"Incorrect input file {args.source}"
     with open(args.source) as f:
-        print(f"Reading {args.source}")
+        if not args.quiet:
+            print(f"Reading {args.source}")
         parameters = yaml.safe_load(f)
 except Exception as err:
     print(err)
@@ -356,7 +357,8 @@ with open(join(dirname, "moments.dat"), "w") as file_out:
         file_out.write("\n")
         m3old = m3
         if negative_m0:
-            print("M0 is negative, stopping simulation")
+            if not args.quiet:
+                print("M0 is negative, stopping simulation")
             break
         if np.any(
             [
@@ -367,5 +369,6 @@ with open(join(dirname, "moments.dat"), "w") as file_out:
                 np.any(np.isnan(C)),
             ]
         ):
-            print("NaN value encountered, stopping simulation")
+            if not args.quiet:
+                print("NaN value encountered, stopping simulation")
             break

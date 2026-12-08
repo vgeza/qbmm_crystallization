@@ -10,11 +10,11 @@ CSD:
 conditions:
     m_seed: 0.96 g
     volume: 350 mL
-    C0: 40 kg/m^3
+    C0: 39.7 kg/m^3
     T0: 35 degC
     T1: 10 degC
     beta0: -0.4 K/min
-    t_max: 90 min
+    t_max: 84 min
 other:
     dt: 4 s
     T_curve: constant/T-curve.dat

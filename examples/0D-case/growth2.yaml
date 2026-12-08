@@ -14,7 +14,7 @@ conditions:
     T0: 35 degC
     T1: 20 degC
     beta0: -0.05 K/min
-    t_max: 330 min
+    t_max: 285 min
 other:
     dt: 4 s
     T_curve: constant/T-curve.dat

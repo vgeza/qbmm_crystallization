@@ -10,7 +10,7 @@ CSD:
 conditions:
     m_seed: 1.6 g
     volume: 350 mL
-    C0: 40 kg/m^3
+    C0: 38 kg/m^3
     T0: 35 degC
     T1: 10 degC
     beta0: -0.5 K/min

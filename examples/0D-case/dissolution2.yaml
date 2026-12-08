@@ -12,7 +12,7 @@ conditions:
     volume: 350 mL
     C0: 0 kg/m^3
     T0: 20 degC
-    t_max: 30 min
+    t_max: 28 min
 other:
     dt: 4 s
     T_curve: constant/T-curve.dat

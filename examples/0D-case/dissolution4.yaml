@@ -14,6 +14,7 @@ conditions:
     T0: 35 degC
     t_max: 28 min
 other:
-    dt: 4 s
+    #dt: 5 s
+    #output: reference
     T_curve: constant/T-curve.dat
 ...

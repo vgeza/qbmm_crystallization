@@ -16,6 +16,7 @@ conditions:
     beta0: -0.2 K/min
     t_max: 146 min
 other:
-    dt: 4 s
+    #dt: 5 s
+    #output: reference
     T_curve: constant/T-curve.dat
 ...

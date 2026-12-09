@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.6"
+VERSION = "2.7"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -263,7 +263,7 @@ Es = read_param("Es", 0)
 C = Q_(parameters_conditions.get("C0", "40 kg/m^3")).to("kg/m^3").magnitude
 write_value(join("0", "C"), C)
 t = 0
-dt = Q_(parameters_other.get("dt", "4 s")).to("s").magnitude
+dt = Q_(parameters_other.get("dt", "5 s")).to("s").magnitude
 t_max = Q_(parameters_conditions.get("t_max", "150 min")).to("s").magnitude
 # keep OpenFOAM time step independent, and write only end time
 write_value(join("system", "controlDict"), t_max, "endTime")

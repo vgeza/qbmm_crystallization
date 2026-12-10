@@ -10,7 +10,7 @@ from scipy.stats import lognorm
 from os import makedirs
 from os.path import join
 
-VERSION = "2.7"
+VERSION = "2.8"
 UREG = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = UREG.Quantity
 
@@ -332,10 +332,14 @@ with open(join(dirname, "moments.dat"), "w") as file_out:
         # method of characteristics
         L += G * dt
         f -= f * dGdL * dt
-        while L[0] < 0:
+        while len(L) > 1 and L[0] < 0:
             # simply remove the dissolved crystals
             L = L[1:]
             f = f[1:]
+        if len(L) == 1:
+            if not args.quiet:
+                print("Everything is dissolved, stopping simulation")
+            break
         if L[0] > L0:
             L = np.append([0], L)
             f = np.append([0], f)
